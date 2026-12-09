@@ -11,7 +11,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="mx-auto max-w-page px-6 md:px-10 py-20">
-      <SectionHeading index="04" label="Experience" title="Where I have worked" />
+      <SectionHeading index="05" label="Experience" title="Where I have worked" />
 
       <ul className="mt-12 border-t-2 border-dashed border-pencil/40">
         {experience.map((job, i) => {
@@ -49,7 +49,7 @@ export default function Experience() {
                   {job.points && (
                     <ul className="space-y-2">
                       {job.points.map((pt) => (
-                        <li key={pt} className="flex gap-2.5 font-hand text-lg leading-snug md:text-xl">
+                        <li key={pt} className="flex gap-2.5 leading-snug md:text-lg">
                           <span className="text-marker" aria-hidden>
                             →
                           </span>
@@ -82,7 +82,7 @@ export default function Experience() {
         })}
       </ul>
 
-      <Button href={links.linkedin} target="_blank" rel="noreferrer" variant="secondary" className="mt-10 -rotate-1">
+      <Button href={links.linkedin} target="_blank" rel="noreferrer" variant="secondary" className="mt-10">
         Full experience on LinkedIn ↗
       </Button>
     </section>

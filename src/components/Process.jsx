@@ -9,7 +9,7 @@ export default function Process() {
   return (
     <section id="process" className="mx-auto max-w-page px-6 md:px-10 py-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <SectionHeading index="03" label="Process" title="How I work" />
+        <SectionHeading index="04" label="Process" title="How I work" />
         <Reveal as="p" delay={120} className="max-w-sm font-hand text-xl leading-snug text-pencil/80">
           I design in Figma first and then build it myself, so I care about both a good user
           experience and clean code.

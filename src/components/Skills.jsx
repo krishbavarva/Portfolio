@@ -3,13 +3,8 @@ import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
 import Card from './ui/Card.jsx'
 
-// Sticky notes stuck to the wall at slightly different angles.
-const notes = [
-  { tone: 'postit', tilt: '-rotate-2 hover:rotate-1' },
-  { tone: 'white', tilt: 'rotate-1 hover:-rotate-2' },
-  { tone: 'postit', tilt: 'rotate-2 hover:-rotate-1' },
-  { tone: 'white', tilt: '-rotate-1 hover:rotate-2' },
-]
+// Notes alternate post-it and white paper; they stay straight (tilt is kept for a few accents).
+const tones = ['postit', 'white']
 
 export default function Skills() {
   return (
@@ -17,18 +12,17 @@ export default function Skills() {
       <SectionHeading index="02" label="Skills" title="What I work with" />
       <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((s, i) => {
-          const note = notes[i % notes.length]
           return (
             <Reveal key={s.group} delay={i * 100}>
               <Card
-                tone={note.tone}
+                tone={tones[i % tones.length]}
                 decoration="tack"
-                className={`h-full p-6 pt-8 shadow-hard transition-transform duration-100 ${note.tilt}`}
+                className="h-full p-6 pt-8 shadow-hard transition-shadow duration-100 hover:shadow-hard-md"
               >
                 <h3 className="text-2xl">{s.group}</h3>
                 <ul className="mt-3 space-y-1.5">
                   {s.items.map((item) => (
-                    <li key={item} className="flex items-baseline gap-2 font-hand text-xl">
+                    <li key={item} className="flex items-baseline gap-2 text-lg">
                       <span className="text-marker" aria-hidden>
                         •
                       </span>

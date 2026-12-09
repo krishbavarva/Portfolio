@@ -2,7 +2,7 @@
 // It's a small rule-based bot: each topic has trigger words (English + French), a few ways
 // of phrasing its reply, and optional follow-ups ("tell me more"). Facts come from data.js,
 // so answers stay in sync with the site. To teach it something new, add a topic below.
-import { cvs, experience, links, projects, skills, softSkills } from '../data.js'
+import { cvs, experience, links, projects, security, skills, softSkills } from '../data.js'
 import { drawings } from '../data/content.js'
 
 // ---------- helpers ----------
@@ -18,6 +18,9 @@ const describeProject = (p) =>
   `${p.title} is ${aOrAn(p.subtitle)} ${lowerFirst(p.subtitle)}. ${p.description}\n${list(p.highlights ?? [])}\nBuilt with ${p.tags.join(', ')}.${p.href ? `\nCode: ${p.href}` : ''}`
 const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1)
 const aOrAn = (word) => (/^[aeiou]/i.test(word) ? 'an' : 'a')
+const securityProject = (keyword) => security.projects.find((p) => p.title.toLowerCase().includes(keyword))
+const describeSecurityProject = (p) =>
+  `${p.title} (${p.status}) — ${p.subtitle}. ${p.description}\n${list(p.highlights ?? [])}\nTech: ${p.tags.join(', ')}.\nCode: ${p.href}`
 
 // Friendly openers for factual answers, so replies don't all start the same way.
 const opener = () => pick(['', 'Sure! ', 'Good question. ', 'Happy to help. ', 'Of course. '])
@@ -73,14 +76,37 @@ const topics = [
     reply: () => `${opener()}${describeProject(p)}`,
   })),
 
+  // --- cybersecurity ---
+  {
+    id: 'proximity',
+    words: ['proximity', 'proximity guard', '2fa', 'two-factor', 'two factor', 'anti-theft', 'anti theft', 'antivol', 'ntfy', 'pbkdf2', 'unlock', 'laptop'],
+    reply: () => `${opener()}${describeSecurityProject(securityProject('proximity'))}`,
+  },
+  {
+    id: 'honeypot',
+    words: ['honeypot', 'honeypots', 'cowrie', 'attack map', 'attackers', 'ssh', 'geoip'],
+    reply: () => `${opener()}${describeSecurityProject(securityProject('honeypot'))}`,
+  },
+  {
+    id: 'security',
+    words: ['security', 'cybersecurity', 'cyber', 'cybersecurite', 'securite', 'pentest', 'pentesting', 'tryhackme', 'hacking', 'infosec'],
+    reply: () =>
+      `${opener()}Cybersecurity is the specialisation Krish is choosing in his Master's at Epitech. He learns it by building real tools, breaking them and writing down what he finds.\n\nWhere he's learning it:\n${list([
+        'Cybersecurity specialisation at Epitech Paris',
+        "Completed TryHackMe rooms during one semester of his bachelor's",
+        'Security habits in his projects: secrets and logs kept out of Git, personal data masked',
+      ])}\n\nHis security projects:\n${list(security.projects.map((p) => `${p.title} — ${lowerFirst(p.subtitle)} (${p.status})`))}\n\nAsk about either one for the details — they're in the Security section too.`,
+    more: () => `Quick highlights:\n${list(security.projects.map((p) => `${p.title}: ${(p.highlights ?? [])[0]}`))}`,
+  },
+
   // --- the role he's looking for ---
   {
     id: 'alternance',
-    words: ['alternance', 'looking', 'internship', 'intern', 'stage', 'work-study', 'apprentice', 'apprentissage', 'job', 'role', 'position', 'opportunity', 'cherche', 'recherche', 'poste', 'hire', 'hiring', 'recruit', 'recruiting'],
+    words: ['alternance', 'looking', 'internship', 'intern', 'stage', 'stagiaire', 'internships', 'work-study', 'apprentice', 'apprentissage', 'job', 'role', 'position', 'opportunity', 'cherche', 'recherche', 'poste', 'hire', 'hiring', 'recruit', 'recruiting'],
     reply: () =>
       pick([
-        `Krish is looking for an alternance (or "stage alterné") in Paris, in web development or UX/UI. The rhythm is 4 weeks in the company and 2 weeks at school (Epitech), and he's available immediately.`,
-        `He's searching for a work-study position — an alternance in Paris — in web development or UX/UI. It's 4 weeks at the company, 2 weeks at Epitech, and he can start right away.`,
+        `Krish is looking for an alternance (or "stage alterné") or an internship in Paris, in web development or UX/UI. For the alternance, the rhythm is 4 weeks in the company and 2 weeks at school (Epitech). He's available immediately.`,
+        `He's searching for an alternance (work-study: 4 weeks at the company, 2 weeks at Epitech) or an internship in Paris, in web development or UX/UI. He can start right away.`,
       ]) + pick([`\n\nIf you have a role in mind, you can email him at ${links.email}.`, `\n\nInterested? His email is ${links.email}.`]),
     more: () =>
       `He'd fit best in a team building web products: frontend with React or Vue.js, full-stack JavaScript (Node.js/Express) or Elixir, or a UX/UI role where he designs in Figma and also builds what he designs. His Master's at Epitech runs until 2027.`,
@@ -195,8 +221,8 @@ const topics = [
     words: ['who', 'krish', 'him', 'introduce', 'summary', 'overview', 'qui', 'presente', 'profil', 'profile'],
     reply: () =>
       pick([
-        `Krish Bavarva is a full-stack developer and UX/UI designer from India, now in Paris, doing a Master's at Epitech. He designs interfaces in Figma and builds them with React, Vue.js, Node.js and Elixir. He's looking for an alternance and is available now.`,
-        `In short: Krish designs products in Figma and builds them too — frontend (React, Vue.js) and backend (Node.js, Elixir). He's a Master's student at Epitech Paris, looking for an alternance in web development or UX/UI.`,
+        `Krish Bavarva is a full-stack developer and UX/UI designer from India, now in Paris, doing a Master's at Epitech. He designs interfaces in Figma and builds them with React, Vue.js, Node.js and Elixir. He's looking for an alternance or internship and is available now.`,
+        `In short: Krish designs products in Figma and builds them too — frontend (React, Vue.js) and backend (Node.js, Elixir). He's a Master's student at Epitech Paris, looking for an alternance or internship in web development or UX/UI.`,
       ]) + nudge(),
   },
 
@@ -209,7 +235,7 @@ const topics = [
   {
     id: 'help',
     words: ['help', 'what can you', 'what can i ask', 'options', 'questions', 'aide'],
-    reply: () => `I can tell you about:\n${list(['the alternance Krish is looking for', 'his skills (frontend, backend, design)', 'his projects and experience', 'his education and languages', 'his CV and how to contact him'])}\n\nTry "What has he built with React?" or "When can he start?" — and type "clear" anytime to start a new chat.`,
+    reply: () => `I can tell you about:\n${list(['the alternance or internship Krish is looking for', 'his skills (frontend, backend, design)', 'his projects and experience', 'what he is learning in cybersecurity','his education and languages', 'his CV and how to contact him'])}\n\nTry "What has he built with React?" or "When can he start?" — and type "clear" anytime to start a new chat.`,
   },
   {
     id: 'howareyou',
@@ -265,7 +291,7 @@ const fallbacks = () =>
   pick([
     `Hmm, I'm not sure about that one. I know about Krish's projects, skills, experience, education and availability — try asking "What has he built?" or "When can he start?". For anything else: ${links.email}.`,
     `Good question, but I don't have that information. Krish can answer it himself at ${links.email}. Meanwhile, I can tell you about his projects or skills!`,
-    `I don't know that one, sorry! Try asking about his React experience, his projects, or the alternance he's looking for.`,
+    `I don't know that one, sorry! Try asking about his React experience, his projects, or the alternance or internship he's looking for.`,
   ])
 
 // ---------- matching ----------

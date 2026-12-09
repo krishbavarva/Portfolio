@@ -19,7 +19,7 @@ const field =
 const label = 'mb-1.5 block font-hand text-xl'
 
 // Sent as the `topic` field ({{topic}} in the EmailJS template).
-const topics = ['Alternance', 'Freelance project', 'Just saying hi']
+const topics = ['Alternance', 'Internship', 'Freelance project', 'Just saying hi']
 
 export default function ContactForm() {
   const formRef = useRef(null)
@@ -80,7 +80,7 @@ export default function ContactForm() {
   }
 
   return (
-    <Card as="form" ref={formRef} decoration="tape" onSubmit={onSubmit} className="-rotate-[0.5deg] p-6 shadow-hard md:p-8">
+    <Card as="form" ref={formRef} decoration="tape" onSubmit={onSubmit} className="p-6 shadow-hard md:p-8">
       <p className="font-display text-2xl font-bold">Drop me a note</p>
       <p className="mt-1 font-hand text-lg text-pencil/70">Tell me about your team, project or role.</p>
 
@@ -129,7 +129,7 @@ export default function ContactForm() {
           required
           rows={6}
           maxLength={2000}
-          placeholder="Hi Krish, we have an alternance in our web team…"
+          placeholder="Hi Krish, we have an alternance or internship in our web team…"
           className={`${field} resize-y`}
         />
       </div>

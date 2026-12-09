@@ -1,21 +1,23 @@
 import { stats } from '../data.js'
 import SocialLinks from './SocialLinks.jsx'
 import Button from './ui/Button.jsx'
-import { HandArrow, Scribble, ScribbleCircle, Sparkle } from './ui/Decorations.jsx'
+import { HandArrow, Scribble, ScribbleCircle, Sparkle, Squiggle } from './ui/Decorations.jsx'
 
-const title = 'I design products and build them too.'
+const title = 'I design products, build them and secure them.'
 
 // Words that get a pen mark in the headline.
 const marks = {
-  design: <Scribble className="absolute -bottom-1 left-0 h-3 w-full text-pen" />,
-  build: <ScribbleCircle className="absolute -inset-x-3 -inset-y-1 h-[calc(100%+0.5rem)] w-[calc(100%+1.5rem)] text-marker" />,
+  'design': <Scribble className="absolute -bottom-1 left-0 h-3 w-full text-pen" />,
+  'build': <ScribbleCircle className="absolute -inset-x-3 -inset-y-1 h-[calc(100%+0.5rem)] w-[calc(100%+1.5rem)] text-marker" />,
+  'secure': <Squiggle className="absolute -bottom-2 left-0 h-4 w-full text-marker" />,
 }
+const lastWord = title.split(' ').at(-1)
 
-// Each stat note gets its own paper, tilt and corner shape.
+// Each stat note gets its own paper and corner shape; only the first is tilted, as an accent.
 const statStyles = [
   'bg-postit -rotate-2 rounded-wobbly',
-  'bg-white rotate-1 rounded-wobbly-md',
-  'bg-erased -rotate-1 rounded-wobbly',
+  'bg-white rounded-wobbly-md',
+  'bg-erased rounded-wobbly',
 ]
 
 export default function Hero() {
@@ -28,16 +30,16 @@ export default function Hero() {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-marker opacity-60" />
           <span className="relative inline-flex size-2.5 rounded-full bg-marker" />
         </span>
-        Available for alternance · Paris
+        Available for alternance &amp; internship · Paris
       </p>
 
       <h1 className="mt-8 max-w-5xl text-5xl leading-[1.1] md:text-7xl" aria-label={title}>
         {title.split(' ').map((word, i) => (
           <span key={i} aria-hidden>
             <span className="relative inline-block animate-word-up" style={{ animationDelay: `${150 + i * 70}ms` }}>
-              {word === 'too.' ? (
+              {word === lastWord ? (
                 <>
-                  too<span className="inline-block origin-bottom animate-wiggle text-marker">!</span>
+                  {word.slice(0, -1)}<span className="inline-block origin-bottom animate-wiggle text-marker">!</span>
                 </>
               ) : (
                 <>
@@ -51,15 +53,15 @@ export default function Hero() {
       </h1>
 
       <p className="mt-8 max-w-2xl animate-fade-up text-lg leading-relaxed text-pencil/80 [animation-delay:700ms] md:text-xl">
-        Full-stack developer &amp; UX/UI designer, doing my Master's at Epitech Paris. I take ideas
-        from a Figma frame to a working product.
+        Full-stack developer &amp; UX/UI designer, doing my Master's at Epitech Paris, where I'm
+        specialising in cybersecurity. I take ideas from a Figma frame to a working, secure product.
       </p>
 
       <div className="relative mt-10 flex animate-fade-up flex-col gap-4 [animation-delay:850ms] sm:flex-row sm:items-center">
         <Button href="#work" variant="ink" className="-rotate-1">
           See my work →
         </Button>
-        <Button href="#contact" className="rotate-1">
+        <Button href="#contact">
           Get in touch
         </Button>
         {/* Doodled note pointing back at the buttons (desktop only) */}

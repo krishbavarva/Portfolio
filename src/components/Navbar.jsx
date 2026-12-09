@@ -7,6 +7,7 @@ import CvMenu from './CvMenu.jsx'
 // `hash` items are sections of the homepage; `path` items are separate pages.
 const navItems = [
   { label: 'Work', hash: '#work' },
+  { label: 'Security', hash: '#security' },
   { label: 'Experience', hash: '#experience' },
   { label: 'About', hash: '#about' },
   { label: 'Art', path: '/art' },

@@ -17,7 +17,7 @@ export const cvs = [
 
 export const stats = [
   { value: '10+', label: 'Projects built' },
-  { value: 'Figma → Prod', label: 'Design and code, end to end' },
+  { value: 'Figma → Prod', label: 'Design, code and security, end to end' },
   { value: 'EN · FR · HI · GU', label: 'Languages I speak' },
 ]
 
@@ -98,6 +98,50 @@ export const skills = [
     items: ['Figma', 'UX/UI', 'Wireframing', 'Prototyping', 'Responsive design'],
   },
 ]
+
+// The "Security" section. Projects reuse ProjectCard; `status` shows where `year` normally goes.
+export const security = {
+  intro:
+    "Cybersecurity is the specialisation I'm choosing in my Master's at Epitech. I learn it by building real tools, breaking them and writing down what I find.",
+  projects: [
+    {
+      title: 'Proximity Guard',
+      sketch: '🔐',
+      subtitle: 'Two-factor unlock and anti-theft for Windows',
+      description:
+        'Every unlock sends a one-time 6-digit code to the iPhone by push notification (ntfy); the laptop locks again after 3 wrong codes or no answer. While locked, it sends location alerts if someone unplugs the charger, wakes it up or moves it to a new Wi-Fi network.',
+      highlights: [
+        'Single-use codes (no replay)',
+        'Offline backup code stored with salted PBKDF2-SHA256',
+        'The first version used Bluetooth, dropped after testing showed it was unreliable',
+      ],
+      tags: ['PowerShell', 'Windows', '2FA', 'ntfy', 'PBKDF2'],
+      status: 'v3 · working',
+      href: 'https://github.com/krishbavarva/proximity-guard',
+    },
+    {
+      title: 'Honeypot Attack Map',
+      sketch: '🍯',
+      subtitle: 'Cowrie SSH honeypot',
+      description:
+        'A Cowrie SSH honeypot in Docker that pretends to be a real server and records what attackers try. A Node.js collector reads its logs, adds the location (GeoIP) and stores every attempt in PostgreSQL; an API streams them live to a React dashboard with a world map. Next: running it on a cloud server to capture real attacks.',
+      highlights: [
+        'Live map, attack feed and top passwords, usernames, commands and countries',
+        'Attack simulator with fake attacks (documentation-only IPs) to test it safely',
+        'Captured files never run, only their SHA-256 hash is checked',
+        'Attacker IPs are masked before they leave the API (GDPR)',
+      ],
+      tags: ['Cowrie', 'Docker', 'Node.js', 'PostgreSQL', 'React'],
+      status: 'In progress',
+      href: 'https://github.com/krishbavarva/honeypot-attack-map',
+    },
+  ],
+  learning: [
+    'Cybersecurity specialisation at Epitech Paris',
+    "Completed TryHackMe rooms during one semester of my bachelor's",
+    'Security habits in my projects: secrets and logs kept out of Git, personal data masked',
+  ],
+}
 
 export const process = [
   {

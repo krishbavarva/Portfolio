@@ -10,7 +10,7 @@ const facts = [
     lines: ["Master's IT, Epitech Paris (2025–2027)", 'B.E. Computer Engineering, Marwadi University (2021–2025)'],
   },
   { label: 'Languages', lines: ['English C1 · French B1', 'Hindi & Gujarati (native)'] },
-  { label: 'Based in', lines: ['Drancy, Paris area', 'Available immediately for an alternance'] },
+  { label: 'Based in', lines: ['Drancy, Paris area', 'Available immediately for an alternance or internship'] },
   { label: 'Soft skills', lines: [softSkills.join(' · ')] },
 ]
 
@@ -19,7 +19,7 @@ export default function About() {
     <section id="about" className="mx-auto max-w-page px-6 md:px-10 py-20">
       <div className="grid gap-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
         <div>
-          <SectionHeading index="05" label="About" title="A bit about me" />
+          <SectionHeading index="06" label="About" title="A bit about me" />
           {/* Polaroid pinned to the page */}
           <Reveal delay={120}>
             <figure className="relative mx-auto mt-12 w-64 rotate-2 border-2 border-pencil bg-white p-3 pb-4 shadow-hard transition-transform duration-100 hover:-rotate-1 md:mx-0">
@@ -59,7 +59,7 @@ export default function About() {
               <Card
                 key={f.label}
                 tone={i === 0 ? 'postit' : 'white'}
-                className={`p-5 transition-transform duration-100 ${i % 2 ? 'rotate-1 hover:-rotate-1' : '-rotate-1 hover:rotate-1'}`}
+                className="p-5"
               >
                 <h3 className="font-hand text-lg font-normal text-pen">{f.label}</h3>
                 {f.lines.map((line) => (

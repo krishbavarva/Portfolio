@@ -1,6 +1,5 @@
-// Drawings shown on the /art page and in the homepage teaser.
+// Drawings shown on the /art page (linked from the navbar).
 // To add one: put the image in public/art/ and add a line below.
-// The first 3 drawings are used in the homepage teaser.
 // Optional `position` sets which part of the image stays visible in the 4:5 frame
 // (CSS object-position, e.g. '25% center' keeps the left side). The lightbox always shows it whole.
 

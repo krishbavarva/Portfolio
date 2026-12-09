@@ -10,7 +10,7 @@ const clearCommands = ['clear', 'clear chat', 'new chat', 'new conversation', 'r
 const isClearCommand = (text) => clearCommands.includes(text.toLowerCase().replace(/[^a-z\s]/g, '').trim())
 
 const suggestions = [
-  'What kind of alternance is Krish looking for?',
+  'Is Krish looking for an alternance or an internship?',
   'What are his main skills?',
   'Tell me about his projects',
   'When is he available?',
@@ -276,7 +276,7 @@ export default function ChatWidget() {
               placeholder="Ask a question…"
               maxLength={1000}
               aria-label="Your question"
-              className="min-h-12 min-w-0 flex-1 rounded-wobbly border-2 border-pencil bg-white px-4 font-hand text-lg placeholder:text-pencil/40 focus:border-pen focus:ring-4 focus:ring-pen/20 focus:outline-none"
+              className="min-h-12 min-w-0 flex-1 rounded-wobbly border-2 border-pencil bg-white px-4 font-body text-base placeholder:text-pencil/40 focus:border-pen focus:ring-4 focus:ring-pen/20 focus:outline-none"
             />
             <button
               type="submit"

@@ -29,7 +29,7 @@ export default function Contact() {
     >
       <div>
         <Reveal>
-          <StickyTag>06 — Contact</StickyTag>
+          <StickyTag>07 — Contact</StickyTag>
           <h2 className="mt-6 text-5xl leading-[1.05] md:text-6xl">
             Let's build something{" "}
             <span className="relative inline-block">
@@ -44,8 +44,8 @@ export default function Contact() {
           delay={120}
           className="mt-8 max-w-2xl text-lg leading-relaxed text-pencil/80 md:text-xl"
         >
-          Looking for an alternance or stage alterné in Paris (4 weeks company /
-          2 weeks school), in web development or UX/UI.
+          Looking for an alternance (4 weeks company / 2 weeks school) or an
+          internship in Paris, in web development or UX/UI.
         </Reveal>
 
         <Reveal
@@ -69,7 +69,6 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               variant="secondary"
-              className={i % 2 ? "-rotate-1" : "rotate-1"}
             >
               <Icon className="size-5" />
               {label} ↗

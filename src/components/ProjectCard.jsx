@@ -2,18 +2,17 @@ import { ArrowUpRight } from 'lucide-react'
 import Card from './ui/Card.jsx'
 import Pill from './ui/Pill.jsx'
 
-// Alternate tilt and paper prop so the grid looks pinned up by hand.
-const tilts = ['-rotate-1 hover:rotate-1', 'rotate-1 hover:-rotate-1']
+// Cards stay straight; the paper prop (tape or tack) alternates so the grid still looks pinned up by hand.
 const decorations = ['tape', 'tack']
 
 export default function ProjectCard({ project, index = 0 }) {
-  const { title, subtitle, description, highlights, tags, year, image, href, sketch } = project
+  const { title, subtitle, description, highlights, tags, year, status, image, href, sketch } = project
 
   return (
     <Card
       as="article"
       decoration={decorations[index % 2]}
-      className={`p-6 transition-[rotate,box-shadow] duration-100 hover:shadow-hard-md md:p-7 ${tilts[index % 2]}`}
+      className="p-6 transition-shadow duration-100 hover:shadow-hard-md md:p-7"
     >
       {/* Screenshot only when the project has one (add `image` in data.js) */}
       {image && (
@@ -31,7 +30,7 @@ export default function ProjectCard({ project, index = 0 }) {
             <Pill key={t}>{t}</Pill>
           ))}
         </ul>
-        <span className="shrink-0 font-hand text-lg text-pen">{year}</span>
+        <span className="shrink-0 font-hand text-lg text-pen">{status ?? year}</span>
       </div>
 
       <h3 className="mt-4 flex items-center gap-3 text-3xl">
@@ -48,7 +47,7 @@ export default function ProjectCard({ project, index = 0 }) {
       {highlights && (
         <ul className="mt-4 space-y-1.5">
           {highlights.map((h) => (
-            <li key={h} className="flex gap-2 font-hand text-lg">
+            <li key={h} className="flex gap-2 leading-snug">
               <span className="text-marker" aria-hidden>
                 ✓
               </span>
